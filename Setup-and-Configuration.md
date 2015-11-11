@@ -89,3 +89,13 @@ Finally, the one section of the configuration that will need ongoing maintenance
 }
 ```
 Once you edit the file, we recommend checking the formatting with a service such as http://jsonlint.com/ to confirm that all the commas and brackets are in their correct spots.
+
+## Uploading Data to CartoDB
+
+You'll need one dataset to start with, and then one for each year of building data you have available. The map platform is designed to use CartoDB as its platform, and most installs will work just fine on the free tier until there are a very large number of buildings in the system.
+
+CartoDB has [easy and well-documented tools for uploading data](http://docs.cartodb.com/cartodb-editor/datasets/), but there are a couple of important notes to keep in mind:
+
+1. Your source file needs to be a well-formatted CSV, which means the first row has the field names, and each building gets one and only one row. No extra headers, footers, or other bits. Excel does fine at saving in CSV, but a person needs to make ensure one-header, one-row-per-record, and nothing-else.
+
+2. Using find/replace in Excel or Google Sheets (or other spreadsheet software), remove *all* "NA" or "N/A" or other standins from numeric columns. Leave them blanks. As long as there are no dstrings in numeric columns, CartoDB will do a good job of automatically sensing which columns are numbers and which text.
