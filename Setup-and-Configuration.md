@@ -98,4 +98,8 @@ CartoDB has [easy and well-documented tools for uploading data](http://docs.cart
 
 1. Your source file needs to be a well-formatted CSV, which means the first row has the field names, and each building gets one and only one row. No extra headers, footers, or other bits. Excel does fine at saving in CSV, but a person needs to make ensure one-header, one-row-per-record, and nothing-else.
 
-2. Using find/replace in Excel or Google Sheets (or other spreadsheet software), remove *all* "NA" or "N/A" or other standins from numeric columns. Leave them blanks. As long as there are no dstrings in numeric columns, CartoDB will do a good job of automatically sensing which columns are numbers and which text.
+2. Using find/replace in Excel or Google Sheets (or other spreadsheet software), remove *all* "NA" or "N/A" or other standins from numeric columns. Leave them blanks. As long as there are no strings in numeric columns, CartoDB will do a good job of automatically sensing which columns are numbers and which text.
+
+3. Each time you upload a new dataset, you need to *geocode* the addresses to assign latitude and longitude to them. Here's [the basic documentation on CartoDB's geocoding](http://docs.cartodb.com/cartodb-editor/managing-your-data/). Depending on the size of your dataset, you may need to contact CartoDB to purchase geocoding credits. (As of this writing, a free CartoDB account includes 100 geocoding credits per month.) If your dataset doesn't include city or state, that's OK, but make sure you add those as static text in the geocoding menu, which looks like this:
+
+<img width="881" alt="Geocoding menu" src="https://cloud.githubusercontent.com/assets/1423200/11085113/8d31f878-87f7-11e5-8118-83aa41c02f73.png">
