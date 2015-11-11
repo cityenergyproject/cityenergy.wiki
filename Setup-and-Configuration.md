@@ -92,7 +92,7 @@ Once you edit the file, we recommend checking the formatting with a service such
 
 ## Uploading Data to CartoDB
 
-You'll need one dataset to start with, and then one for each year of building data you have available. The map platform is designed to use CartoDB as its platform, and most installs will work just fine on the free tier until there are a very large number of buildings in the system.
+You'll need one dataset to start with, and then one for each year of building data you have available, all with the same set of fields from year to year. The map platform is designed to use CartoDB as its platform, and most installs will work just fine on the free tier until there are a very large number of buildings in the system.
 
 CartoDB has [easy and well-documented tools for uploading data](http://docs.cartodb.com/cartodb-editor/datasets/), but there are a couple of important notes to keep in mind:
 
@@ -103,3 +103,22 @@ CartoDB has [easy and well-documented tools for uploading data](http://docs.cart
 3. Each time you upload a new dataset, you need to *geocode* the addresses to assign latitude and longitude to them. Here's [the basic documentation on CartoDB's geocoding](http://docs.cartodb.com/cartodb-editor/managing-your-data/). Depending on the size of your dataset, you may need to contact CartoDB to purchase geocoding credits. (As of this writing, a free CartoDB account includes 100 geocoding credits per month.) If your dataset doesn't include city or state, that's OK, but make sure you add those as static text in the geocoding menu, which looks like this:
 
 <img width="881" alt="Geocoding menu" src="https://cloud.githubusercontent.com/assets/1423200/11085113/8d31f878-87f7-11e5-8118-83aa41c02f73.png">
+
+4. If you have a paid CartoDB account, make sure the table you uploaded is public. [Learn how to do that here.](http://docs.cartodb.com/cartodb-editor/datasets/#dataset-privacy) Free accounts allow only public datasets, so you don't need to worry about permissions with free accounts.
+
+5. Now that the data is available in CartoDB, all that's left is to enable the web map to see the new data. Back in Github, add a new element to the years section at the end of the config file. Copying, pasting, and editing the first year's layer is the easiest way to do that, so it looks like this:
+
+```json
+    "years": {
+        "2014": {
+            "table_name": "philadelphia_propertiesreported_csv",
+            "default_layer": "energy_star_score"
+        },
+        "2015": {
+            "table_name": "philadelphia_propertiesreported_2015_csv",
+            "default_layer": "energy_star_score"
+        }
+    }
+```
+
+As mentioned above, any time you edit the JSON config file, it's a good idea to paste it into a validator like http://jsonlint.com, unless the editor you're using has built-in syntax checking (usually only true for web developers). 
