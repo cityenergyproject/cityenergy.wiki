@@ -1,3 +1,5 @@
+You can also watch a [screencast presentation](https://vimeo.com/137291802) about map configuration conducted by Stamen Design in August 2015.
+
 Before configuring a new city installation, the city and Stamen will have determined the hosting environment, forked this repository for a specific city installation, created a CartoDB account and loaded initial data there, and made any needed adjustments to header image and background color.
 
 Once that's done, making changes to the overall application setup is quite simple and can be done by anyone with basic ability to use a text editor and maintain formatting.
