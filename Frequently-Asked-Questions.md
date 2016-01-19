@@ -44,3 +44,13 @@ For example:
   "description": "Total Greenhouse Gas Emissions divided by property's gross floor area, measured in kilograms of carbon dioxide equivalent per square foot."
 }
 ```
+
+### How can I track the number of visitors to my site?
+
+The data visualization platform does not provide such a thing out of the box, although adding trackers for Google Analytics and the like is fairly straightforward. To do so, send us a tracking code from your service of choice and we'll wire it up into the application.
+
+### Is hosting really free?
+
+Yup.
+
+GitHub Pages is a free service for all GitHub users. Since all of the City Energy Project code is public, GitHub itself is free (they only charge for private projects). And because we fall within the data limits and make the data public, each city fits within CartoDB's free plan (map and data views are free anyway).
